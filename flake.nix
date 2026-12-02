@@ -8,16 +8,17 @@
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
   };
 
-  outputs = { nixpkgs, nixos-wsl, ... }: {
+  outputs = { nixpkgs, nixos-wsl, home-manager, ... }: {
     nixosConfigurations.wsl = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
 
       modules = [
         nixos-wsl.nixosModules.default
-        
-        ({ pkgs, ... }: {
-      	  wsl.enable = true;
-          wsl.defaultUser = "nixos";          
+        home-manager.nixosModules.home-manager
+
+        ({ config, pkgs, ... }: {
+          wsl.enable = true;
+          wsl.defaultUser = "nixos";
 
           nix.settings.experimental-features = [
             "nix-command"
@@ -28,6 +29,7 @@
             git
             gh
             helix
+            just
             lazygit
             nodejs
             opencode
