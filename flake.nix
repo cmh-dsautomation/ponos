@@ -22,36 +22,12 @@
         nixos-wsl.nixosModules.default
         home-manager.nixosModules.home-manager
 
-        ({ config, pkgs, ... }: {
-          wsl.enable = true;
-          wsl.defaultUser = "nixos";
-
-          home-manager.useGlobalPkgs = true;
-          home-manager.useUserPackages = true;
+        ./system
+        ({ pkgs, ... }: {
           home-manager.users.nixos = {
-            imports = [ ./home.nix ];
+            imports = [ ./home ];
             programs.helix.package = helix.packages.${pkgs.stdenv.hostPlatform.system}.default;
           };
-
-          nix.settings.experimental-features = [
-            "nix-command"
-            "flakes"
-          ];
-          nix.settings.substituters = [ "https://helix.cachix.org" ];
-          nix.settings.trusted-public-keys = [ "helix.cachix.org-1:ejp9KQpR1FBI2onstMQ34yogDm4OgU2ru6lIwPvuCVs=" ];
-
-          environment.systemPackages = with pkgs; [
-            git
-            gh
-            just
-            lazygit
-            nodejs
-            opencode
-            codex
-            bubblewrap
-          ];
-
-          system.stateVersion = "26.11";
         })
       ];
     };

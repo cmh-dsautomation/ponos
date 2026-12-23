@@ -1,6 +1,8 @@
 { ... }:
 
 {
+  imports = [ ./codex.nix ./opencode.nix ./mcp-nixos.nix ];
+
   home.stateVersion = "26.11";
 
   programs.bash.enable = true;
